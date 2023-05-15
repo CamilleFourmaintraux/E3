@@ -1,4 +1,4 @@
-package CodePoo;
+package e3;
 
 // classe représentant un critère
 public class Criterion {

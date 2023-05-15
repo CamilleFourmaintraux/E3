@@ -1,4 +1,4 @@
-package CodePoo;
+package e3;
 
 //imports
 import static org.junit.jupiter.api.Assertions.assertEquals;

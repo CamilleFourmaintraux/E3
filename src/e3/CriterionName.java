@@ -1,4 +1,4 @@
-package CodePoo;
+package e3;
 
 //Tout les Critères possibles
 public enum CriterionName{

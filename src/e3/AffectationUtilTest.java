@@ -1,4 +1,4 @@
-package CodePoo;
+package e3;
 
 //imports
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package CodePoo;
+package e3;
 //A ajouter dans vm argument à chaque lancement :
 //le problème était que le chemin était incorrect.
 //--module-path /home/iutinfo/Public/javafx-sdk-20/lib/ --add-modules javafx.controls,javafx.fxml
