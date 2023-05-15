@@ -3,13 +3,13 @@ package CodePoo;
 //imports
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+//import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.HashMap;
 
-import org.junit.jupiter.api.BeforeEach;
+//import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 //Classe de test de Teenager
@@ -22,50 +22,54 @@ public class TeenagerTest {
         String forename = "John";
         String name = "Doe";
         String country = "USA";
-        String birthDate = "2004-01-10";
-        String hobbies = "reading,basketball";
-        String guestAnimalAllergy = "yes";
-        String hostHasAnimals = "no";
-        String guestFood = "vegetarian";
-        String hostFood = "";
+        LocalDate birthDate = LocalDate.parse("2004-01-10");
         String gender = "male";
-        String pairGender = "female";
-        String history = "same";
         HashMap<CriterionName, Criterion> requirements = new HashMap<>();
         requirements.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
         requirements.put(CriterionName.PAIR_GENDER, new Criterion("female", "PAIR_GENDER"));
         requirements.put(CriterionName.HISTORY, new Criterion("other", "HISTORY"));
 
         // crée un teenager avec le constructeur
-        Teenager teenager = new Teenager(forename, name, country, birthDate, hobbies, guestAnimalAllergy, hostHasAnimals,
-                guestFood, hostFood, gender, pairGender, history, requirements);
+        Teenager teenager = new Teenager(forename,name,country,"2004-01-10",gender,requirements);
 
         // vérifie que le teenager créé manuellement et que le teenager créé par le constructeur donne les mêmes résultats.
         assertEquals(forename, teenager.getForename());
         assertEquals(name, teenager.getName());
         assertEquals(country, teenager.getCountry());
         assertEquals(birthDate, teenager.getBirthDate());
-        assertEquals(hobbies, teenager.getHobbies());
-        assertEquals(guestAnimalAllergy, teenager.getGuestAnimalAllergy());
-        assertEquals(hostHasAnimals, teenager.getHostHasAnimals());
-        assertEquals(guestFood, teenager.getGuestFood());
-        assertEquals(hostFood, teenager.getHostFood());
         assertEquals(gender, teenager.getGender());
-        assertEquals(pairGender, teenager.getPairGender());
-        assertEquals(history, teenager.getHistory());
         assertEquals(requirements, teenager.getRequirements());
     }
 	
 	//Teste si la méthode CompatibleWithGuest() fonctionne correctement
 	@Test
 	public void testCompatibleWithGuest() {
+		HashMap<CriterionName, Criterion> requirements = new HashMap<>();
+	    requirements.put(CriterionName.HOST_HAS_ANIMAL, new Criterion("yes", "HOST_HAS_ANIMAL"));
+	    requirements.put(CriterionName.PAIR_GENDER, new Criterion("female", "PAIR_GENDER"));
+	    requirements.put(CriterionName.HOBBIES, new Criterion("science", "HOBBIES"));
+	    requirements.put(CriterionName.HOST_FOOD, new Criterion("vegetarian", "HOST_FOOD"));
+
+		HashMap<CriterionName, Criterion> requirements2 = new HashMap<>();
+	    requirements2.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("no", "GUEST_ANIMAL_ALLERGY"));
+	    requirements2.put(CriterionName.PAIR_GENDER, new Criterion("male", "PAIR_GENDER"));
+	    requirements2.put(CriterionName.HOBBIES, new Criterion("sports", "HOBBIES"));
+	    requirements2.put(CriterionName.GUEST_FOOD, new Criterion("vegetarian", "GUEST_FOOD"));
+
+		HashMap<CriterionName, Criterion> requirements3 = new HashMap<>();
+	    requirements3.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
+	    requirements3.put(CriterionName.PAIR_GENDER, new Criterion("male", "PAIR_GENDER"));
+	    requirements3.put(CriterionName.HOBBIES, new Criterion("cars", "HOBBIES"));
+	    requirements3.put(CriterionName.GUEST_FOOD, new Criterion("nonuts", "GUEST_FOOD"));
+	    
         // Crée un ado hôte
-        Teenager host = new Teenager("John", "Doe", "USA", "2006-05-15", "reading,basketball", "no","yes", "", "vegetarian", "male", "female", "", new HashMap<>());
+        Teenager host = new Teenager("John", "Doe", "USA", "2006-05-15","male",requirements);
 
         // crée un ado invité
-        Teenager guest = new Teenager("Jane", "Smith", "UK", "2005-01-21", "swimming,movies", "no","no", "", "", "female", "male", "", new HashMap<>());
+        Teenager guest = new Teenager("Jane", "Smith", "UK", "2005-01-21","female",requirements2);
         
-        Teenager guest2 = new Teenager("Dalthu","Tanjin","ITALY","2009-06-22","gaming","yes","no","nonuts","vegetarian,nonuts","female","female","same",new HashMap<CriterionName, Criterion>());
+        // crée un 2eme ado invité
+        Teenager guest2 = new Teenager("Dalthu","Tanjin","ITALY","2009-06-22","female",requirements3);
         
         // test qui vérifie qu'ils sont bien compatible.
         assertEquals(true, host.compatibleWithGuest(guest));
@@ -85,7 +89,7 @@ public class TeenagerTest {
         requirements.put(CriterionName.PAIR_GENDER, new Criterion("none", "PAIR_GENDER"));
         requirements.put(CriterionName.HISTORY, new Criterion("other", "HISTORY"));
 
-	    Teenager t = new Teenager("John", "Doe", "USA", "2001-01-01", "Gaming","no", "no", "vegetarian", "vegetarian", "male", "female", "other",requirements);
+	    Teenager t = new Teenager("John", "Doe", "USA", "2001-01-01","male",requirements);
 
 	    // Vérification que tous les critères sont présents avant la purge
 	    assertEquals(3, t.getRequirements().size());
@@ -96,7 +100,6 @@ public class TeenagerTest {
 	    // Vérification que seuls les critères valides sont présents après la purge
 	    assertEquals(1, t.getRequirements().size());
 	    assertTrue(t.getRequirements().containsKey(CriterionName.HISTORY));
-	    System.out.println(requirements.toString());
 	}
 
 	

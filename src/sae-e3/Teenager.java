@@ -1,6 +1,7 @@
 package CodePoo;
 
-import java.util.ArrayList;
+import java.time.LocalDate;
+//import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Iterator;
@@ -10,34 +11,17 @@ public class Teenager {
 	private String forename;
 	private String name;
 	private String country;
-	private String birthDate;
-	private String hobbies;
-	private String guestAnimalAllergy;
-	private String hostHasAnimals;
-	private String guestFood;
-	private String hostFood;
+	private LocalDate birthDate;
 	private String gender;
-	private String pairGender;
-	private String history;
 	private HashMap<CriterionName, Criterion> requirements;
 	
 	// constructeur de teenager
-	public Teenager(String forename, String name, String country, String birthDate,
-			String hobbies, String guestAnimalAllergy, String hosthasAnimals,
-			String guestFood, String hostFood, String gender,
-			String pairGender, String history, HashMap<CriterionName, Criterion> requirements) {
+	public Teenager(String forename, String name, String country, String birthDate, String gender, HashMap<CriterionName, Criterion> requirements) {
 		this.forename = forename;
 		this.name = name;
 		this.country = country;
-		this.birthDate = birthDate;
-		this.hobbies = hobbies;
-		this.guestAnimalAllergy = guestAnimalAllergy;
-		this.hostHasAnimals = hosthasAnimals;
-		this.guestFood = guestFood;
-		this.hostFood = hostFood;
+		this.birthDate = LocalDate.parse(birthDate);
 		this.gender = gender;
-	 	this.pairGender = pairGender;
-	 	this.history = history;
 	 	this.requirements = requirements;
 	}
 	
@@ -57,33 +41,8 @@ public class Teenager {
     }
 
  // getBirthDate() ne prend pas de paramètres et renvoie un String
-    public String getBirthDate() {
+    public LocalDate getBirthDate() {
         return birthDate;
-    }
-
- // getHobbies() ne prend pas de paramètres et renvoie un String
-    public String getHobbies() {
-        return hobbies;
-    }
-
- // getGuestAnimalAllergy(p ne prend pas de paramètres et renvoie un String
-    public String getGuestAnimalAllergy() {
-        return guestAnimalAllergy;
-    }
-
- // gethostHasAnimals() ne prend pas de paramètres et renvoie un String
-    public String getHostHasAnimals() {
-        return hostHasAnimals;
-    }
-
- // getGuestFood() ne prend pas de paramètres et renvoie un String
-    public String getGuestFood() {
-        return guestFood;
-    }
-
- // getHostFood() ne prend pas de paramètres et renvoie un String
-    public String getHostFood() {
-        return hostFood;
     }
 
  // getGender() ne prend pas de paramètres et renvoie un String
@@ -91,16 +50,6 @@ public class Teenager {
         return gender;
     }
 
- // getPairGender() ne prend pas de paramètres et renvoie un String
-    public String getPairGender() {
-        return pairGender;
-    }
-
- // getHistory() ne prend pas de paramètres et renvoie un String
-    public String getHistory() {
-        return history;
-    }
-    
     //Renvoie les requirments soit une Map<CriterionName, Criterion>
     public Map<CriterionName, Criterion> getRequirements() {
         return requirements;
@@ -108,47 +57,176 @@ public class Teenager {
 	
     //renvoie le criterion associé au criterionName donné en paramètre
 	public Criterion getCriterion(CriterionName name) {
+		try {
+	        if (name == null) {
+	            throw new IllegalArgumentException("Erreur méthode getCriterion : le paramètre 'name' ne peut être nul.");
+	        }
+	    } catch (IllegalArgumentException e) {
+	        System.out.println(e.getMessage());
+	    };
 		return requirements.get(name);
 	}
 	
 	//Vérifie qu'un criterionName est une clé dans requirements
 	public boolean hasCriterion(CriterionName name) {
-		return requirements.containsKey(name);
+		try {
+	        if (name == null) {
+	            throw new IllegalArgumentException("Erreur méthode hasCriterion : le paramètre 'name' ne peut être nul.");
+	        }
+	    } catch (IllegalArgumentException e) {
+	        System.out.println(e.getMessage());
+	    };
+	    return requirements.containsKey(name);
 	}
 	
-	//Ajoute un couple(criterionNAme,Criterion) dans requirements
 	public void addCriterion(CriterionName criterionName,Criterion criterion) {
+		try {
+	        if (name == null) {
+	            throw new IllegalArgumentException("Erreur méthode addCriterion : les paramètres ne peuvent êtres nuls.");
+	        }
+	    } catch (IllegalArgumentException e) {
+	        System.out.println(e.getMessage());
+	    };
 		requirements.put(criterionName, criterion);
 	}
+
 	
-	//Cette méthode prend e nparamètre un autre adolescent et vérifie qu'ils soient compatible
+	//Cette méthode prend en paramètre un autre adolescent et vérifie que les deux soient compatibles.
 	public boolean compatibleWithGuest(Teenager t) {
-		if (this.history.equals("other") || t.history.equals("other")) return false;
-		if (this.hostFood.equals("") && !t.guestFood.equals("")) return false;
-		if (this.hostHasAnimals.equals("yes") && t.guestAnimalAllergy.equals("yes")) return false;
-		return true;
+		/*//Assignation de variables à Host pour rendre le code plus lisible.
+		String hostHistory=this.getCriterion(CriterionName.HISTORY).getValue();
+		//Assignation de variables à Guest pour rendre le code plus lisible.
+		String guestHistory=t.getCriterion(CriterionName.HISTORY).getValue();*/
+		//if (hostHistory.equals("other") || guestHistory.equals("other")) return false; //Problématique, renverrai toujours faux
+		boolean compatible = true;
+		try {
+			if (this.nbrFoodForGuest(t)!=t.getCriterion(CriterionName.GUEST_FOOD).getValue().split(",").length) compatible = false;
+			if (this.getCriterion(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes") && t.getCriterion(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes")) compatible = false;
+			if ( ( this.getCountry().equals("FRANCE") || t.getCountry().equals("FRANCE") ) && (this.nbrHobbiesCommun(t)==0) ) compatible = false;
+		}
+		catch(NullPointerException npe){
+			if(!this.hasCriterion(CriterionName.HOST_FOOD)) {
+				this.addCriterion(CriterionName.HOST_FOOD, new Criterion("","HOST_FOOD"));
+			}
+			if(!t.hasCriterion(CriterionName.GUEST_FOOD)) {
+				t.addCriterion(CriterionName.GUEST_FOOD, new Criterion("","GUEST_FOOD"));
+			}
+			if(!this.hasCriterion(CriterionName.HOST_HAS_ANIMAL)) {
+				this.addCriterion(CriterionName.HOST_HAS_ANIMAL, new Criterion("","HOST_HAS_ANIMAL"));
+			}
+			if(!t.hasCriterion(CriterionName.GUEST_ANIMAL_ALLERGY)) {
+				t.addCriterion(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("","GUEST_ANIMAL_ALLERGY"));
+			}
+			if(!this.hasCriterion(CriterionName.HOBBIES)) {
+				this.addCriterion(CriterionName.HOBBIES, new Criterion("","HOBBIES"));
+			}if(!t.hasCriterion(CriterionName.HOBBIES)) {
+				t.addCriterion(CriterionName.HOBBIES, new Criterion("","HOBBIES"));
+			}
+			System.out.println("NullPointerExceptions : method compatibleWithGuest in Teenager (Missing Criterions) -> Retry");
+			return this.compatibleWithGuest(t);
+		}
+		catch(Exception e) {
+			System.out.println("Execptions : method compatibleWithGuest in Teenager -> false by default");
+			return false;
+		}
+		return compatible;
+	} 
+	
+	//Version de compatibleWithGuest adapté pour la version 1 du graphe 
+	public boolean compatibleWithGuestV1Graphe(Teenager t) {
+		try {
+	        if (!this.hasCriterion(CriterionName.HOST_HAS_ANIMAL)) {
+	            throw new IllegalArgumentException();
+	        }
+	        if (!t.hasCriterion(CriterionName.GUEST_ANIMAL_ALLERGY)) {
+	            throw new IllegalArgumentException();
+	        }
+	    } catch (Exception e) {
+	    	System.out.println("Exception : compatibleWithGuestV1Graphe in Teenager -> false by default.");
+	        return false;
+	    };
+		return (!(this.getCriterion(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes") && t.getCriterion(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes")));
 	}
 	
+	//Renvoie le nombre d'hobbies que les deux adolescents ont en commun
+	public int nbrHobbiesCommun(Teenager other) {
+		int compteur = 0;
+		String[] thisHobbies;
+		String[] otherHobbies;
+		try {
+			thisHobbies = this.getCriterion(CriterionName.HOBBIES).getValue().split(",");
+			otherHobbies = other.getCriterion(CriterionName.HOBBIES).getValue().split(",");
+			for(int ind1=0; ind1<thisHobbies.length;ind1++) {
+				if(!thisHobbies[ind1].equals("")) {
+					for(int ind2=0; ind2<otherHobbies.length;ind2++) if(thisHobbies[ind1].equals(otherHobbies[ind2])) {compteur++;}
+				}
+			}
+		}
+		catch(NullPointerException npe){
+			System.out.println("NullPointeurException : nbrHobbiesCommun in Teenager");
+			return compteur;
+		}
+		catch(Exception e) {
+			System.out.println("Exception : nbrHobbiesCommun in Teenager");
+			return compteur;
+		}
+		return compteur;
+	}
+	
+	//Compte le nombre de nourriture qui sont servies par l'hôte pour le guest. Si ce nombre est inférieur a unombre d'éléments que lgues tdemande, alors il l'hôte ne correpsond pas aux critères.
+	public int nbrFoodForGuest(Teenager guest) {
+		int compteur = 0;
+		try {
+			String[] foodProposed = this.getCriterion(CriterionName.HOST_FOOD).getValue().split(",");
+			String[] foodRequise = guest.getCriterion(CriterionName.GUEST_FOOD).getValue().split(",");
+			if(foodRequise.length==1 && foodRequise[0].equals("")) {
+				return 1;
+			}else {
+				for(int ind1=0; ind1<foodProposed.length;ind1++) {
+					if(!foodProposed[ind1].equals("")) {
+						for(int ind2=0; ind2<foodRequise.length;ind2++) if(foodProposed[ind1].equals(foodRequise[ind2])) {compteur++;}
+					}
+				}
+			}
+		}
+		catch(NullPointerException npe){
+			System.out.println("NullPointeurException : nbrFoodForGuest in Teenager");
+			return compteur;
+		}
+		catch(Exception e) {
+			System.out.println("Exception : nbrFoodForGuest in Teenager");
+			return compteur;
+		}
+		return compteur;
+	}
+	 
 	// Cette méthode ne prend pas de paramètres et ne renvoie rien, elle retire tous les critères de requirements qui ne sont pas valides.
 	public void purgeInvalideRequirement() {
-        Iterator<Map.Entry<CriterionName, Criterion>> iter = requirements.entrySet().iterator();
-        while (iter.hasNext()) {
-            Map.Entry<CriterionName, Criterion> entry = iter.next();
-            if (!entry.getValue().isValid()) {
-                iter.remove();
-            }
-        }
+		try {
+			Iterator<Map.Entry<CriterionName, Criterion>> iter = requirements.entrySet().iterator();
+	        while (iter.hasNext()) {
+	            Map.Entry<CriterionName, Criterion> entry = iter.next();
+	            if (!entry.getValue().isValid()) {
+	                iter.remove();
+	            }
+	        }
+		}
+		catch(Exception e) {
+			System.out.println("Exception : purgeInvalidRequirement in Teenager");
+		}
+        
     }
 	
 	//Méthode toString temporaire, elle n'affiche que requirements pour le moment.
 	@Override
 	public String toString() {
 	    StringBuilder sb = new StringBuilder();
-	    sb.append("Requirements:\n");
+	    //sb.append("Requirements:\n");
 
-	    for (Map.Entry<CriterionName, Criterion> entry : requirements.entrySet()) {
+	    /*for (Map.Entry<CriterionName, Criterion> entry : requirements.entrySet()) {
 	        sb.append(entry.getValue().toString()).append("\n"); //sb.append(entry.getKey()).append(": ")...
-	    }
+	    }*/
+	    sb.append(this.getName());
 
 	    return sb.toString();
 	}

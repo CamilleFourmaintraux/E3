@@ -1,5 +1,7 @@
 package CodePoo;
-
+//A ajouter dans vm argument à chaque lancement :
+//le problème était que le chemin était incorrect.
+//--module-path /home/iutinfo/Public/javafx-sdk-20/lib/ --add-modules javafx.controls,javafx.fxml
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -17,10 +19,10 @@ public class SimpleScene extends Application {
     Scene scene = new Scene(root, 300, 50);
     stage.setScene(scene);
     stage.setTitle("Hello JavaFX");
-    //stage.show();
+    stage.show();
   }
 
   public static void main(String[] args) {
-    Application.launch(args);
+    //Application.launch(args);
   }
 }

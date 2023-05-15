@@ -8,10 +8,9 @@ public enum CriterionName{
     HOST_FOOD('T'),
     HOBBIES('T'),
     PAIR_GENDER('T'),
-    GENDER('T'),
     HISTORY('T');
 	
-	//Associe un caractere aux critères pour désigner le type que l'on attend d'eux
+	//Associe un caractere aux critères pour désigner le type que l'on attend d'eux 
     private final char TYPE;
     
     //Constructeur
