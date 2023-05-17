@@ -2,17 +2,14 @@ package e3;
 import fr.ulille.but.sae2_02.graphes.*;
 
 import java.time.Period;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+
+//classe à jour GRAPHE-v1
 
 //Classe temporaire en attendant de faire la partie graphe
 public class AffectationUtil {
-	public static GrapheNonOrienteValue<Teenager> initGraphV1(Teenager A, Teenager B, Teenager C, Teenager X, Teenager Y, Teenager Z){
+	public static GrapheNonOrienteValue<Teenager> initExampleGraphV1(Teenager A, Teenager B, Teenager C, Teenager X, Teenager Y, Teenager Z){
 		
 		GrapheNonOrienteValue<Teenager> graphe = new GrapheNonOrienteValue<Teenager>();
-		
-		
 		graphe.ajouterSommet(A);
 		graphe.ajouterSommet(B);
 		graphe.ajouterSommet(C);
@@ -21,14 +18,23 @@ public class AffectationUtil {
 		graphe.ajouterSommet(Z);
 		
 		graphe.ajouterArete(A,X,weightV1(A,X));
+		System.out.println("\nTest coût AX"+weightV1(A,X));
 		graphe.ajouterArete(A,Y,weightV1(A,Y));
+		System.out.println("\nTest coût AY"+weightV1(A,Y));
 		graphe.ajouterArete(A,Z,weightV1(A,Z));
+		System.out.println("\nTest coût A,Z"+weightV1(A,Z));
 		graphe.ajouterArete(B,X,weightV1(B,X));
+		System.out.println("\nTest coût B,X"+weightV1(B,X));
 		graphe.ajouterArete(B,Y,weightV1(B,Y));
+		System.out.println("\nTest coût B,Y"+weightV1(B,Y));
 		graphe.ajouterArete(B,Z,weightV1(B,Z));
+		System.out.println("\nTest coût B,Z"+weightV1(B,Z));
 		graphe.ajouterArete(C,X,weightV1(C,X));
+		System.out.println("\nTest coût C,X"+weightV1(C,X));
 		graphe.ajouterArete(C,Y,weightV1(C,Y));
+		System.out.println("\nTest coût C,Y"+weightV1(C,Y));
 		graphe.ajouterArete(C,Z,weightV1(C,Z));
+		System.out.println("\nTest coût C,Z"+weightV1(C,Z));
 		
 		return graphe;
 	}
@@ -37,6 +43,9 @@ public class AffectationUtil {
 * Doit faire appel à la méthode compatibleWithGuest(Teenager) de Teenager.
 * Peut avoir d’autres paramètres si nécessaire.
 */
+	
+	// Calcule et renvoie le score de bonne entente entre deux adolescent. Plus le score est petit, mieux les adolescents s'entendent.
+	//Avec 0 une entente parfaite et 100 un entente inexistante.
 	public static double weight (Teenager host, Teenager guest) {
 		double weight = 0.0;
 		if(host.compatibleWithGuest(guest)) {
@@ -54,16 +63,16 @@ public class AffectationUtil {
 				weight+=7.5;	
 			}
 		}
-		return weight;
+		return 100-weight;
 	}
 	
 	//Méthode alternative de weight pour la version 1 du graphe
 	public static double weightV1 (Teenager host, Teenager guest) {
-		double weight = 0.0;
+		double weight = 10.0;
 		if(host.compatibleWithGuestV1Graphe(guest)) { //Vérifie la contrainte des animaux
 			weight+=host.nbrHobbiesCommun(guest)*10; //Calcule le score d'affinité à partir des hobbies 
 		}
-		return 20-weight;
+		return 40-weight;
 	}
 	
 	/*GrapheNonOrienteValue<Teenager> graphe = new GrapheNonOrienteValue<Teenager>(); 
@@ -71,7 +80,7 @@ public class AffectationUtil {
 		graphe.ajouterSommet(guest);
 		graphe.ajouterArete(host,guest, 13);*/
 	 
-	public static void main(String[] args) {
+	/*public static void main(String[] args) {
 		
 		HashMap<CriterionName, Criterion> requirements1 = new HashMap<>();
 		HashMap<CriterionName, Criterion> requirements2 = new HashMap<>();
@@ -125,6 +134,6 @@ public class AffectationUtil {
 		System.out.println("\nRésulat du calcul :");
 		System.out.println(resultat);
 		System.out.println("\nCoût :"+calcul.getCout());
-	}
+	}*/
 	
 }

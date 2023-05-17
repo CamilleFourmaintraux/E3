@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 //import java.util.List;
 
+//classe à jour GRAPHE-v1
+
 //Classe de test de Teenager
 public class AffectationUtilTest {
 	@Test
@@ -56,7 +58,7 @@ public class AffectationUtilTest {
 		Teenager Y = new Teenager("Yak","Y","ITALY","2004-07-15","male",requirements5);
 		Teenager Z = new Teenager("Zander","Z","ITALY","2004-07-15","male",requirements6);
         
-		GrapheNonOrienteValue<Teenager> graphe = AffectationUtil.initGraphV1(A,B,C,X,Y,Z);
+		GrapheNonOrienteValue<Teenager> graphe = AffectationUtil.initExampleGraphV1(A,B,C,X,Y,Z);
 		
 		ArrayList<Teenager> partie1 = new ArrayList<Teenager>();
 		partie1.add(A);
@@ -68,6 +70,8 @@ public class AffectationUtilTest {
 		partie2.add(Z);
 		CalculAffectation<Teenager> calcul = new CalculAffectation<Teenager>(graphe,partie1,partie2);
 		calcul.calculerAffectation();
-		assertTrue(20.0==calcul.getCout());
+		System.out.println("\nCout:"+calcul.getCout());
+		System.out.println(graphe);
+		assertTrue(50.0==calcul.getCout());
 	}
 }

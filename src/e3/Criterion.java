@@ -1,5 +1,7 @@
 package e3;
 
+//classe à jour P00v2
+
 // classe représentant un critère
 public class Criterion {
 	//Valeur que le critère "inspectera", sera fournie par le fichier csv.

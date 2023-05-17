@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Iterator;
 
+//classe à jour P00v2
+
 //Classe codant un teenager
 public class Teenager {
 	private String forename;
