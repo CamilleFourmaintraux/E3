@@ -5,17 +5,20 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Iterator;
+import java.io.Serializable;
 
 //classe à jour P00v2
 
 //Classe codant un teenager
-public class Teenager {
+public class Teenager implements Serializable{
 	private String forename;
 	private String name;
 	private String country;
 	private LocalDate birthDate;
 	private String gender;
 	private HashMap<CriterionName, Criterion> requirements;
+	
+	//public static final 
 	
 	// constructeur de teenager
 	public Teenager(String forename, String name, String country, String birthDate, String gender, HashMap<CriterionName, Criterion> requirements) {
@@ -53,8 +56,16 @@ public class Teenager {
     }
 
     //Renvoie les requirments soit une Map<CriterionName, Criterion>
-    public Map<CriterionName, Criterion> getRequirements() {
+    public HashMap<CriterionName, Criterion> getRequirements() {
         return requirements;
+    }
+    
+    public String getCriterionValue(CriterionName name) {
+    	try {
+    		return this.getCriterion(name).getValue();
+    	}catch(NullPointerException npe) {
+    		return "";
+    	}
     }
 	
     //renvoie le criterion associé au criterionName donné en paramètre
@@ -83,7 +94,7 @@ public class Teenager {
 	
 	public void addCriterion(CriterionName criterionName,Criterion criterion) {
 		try {
-	        if (name == null) {
+	        if (criterionName == null || criterion == null) {
 	            throw new IllegalArgumentException("Erreur méthode addCriterion : les paramètres ne peuvent êtres nuls.");
 	        }
 	    } catch (IllegalArgumentException e) {
@@ -128,7 +139,7 @@ public class Teenager {
 			return this.compatibleWithGuest(t);
 		}
 		catch(Exception e) {
-			System.out.println("Execptions : method compatibleWithGuest in Teenager -> false by default");
+			System.out.println("Exceptions : method compatibleWithGuest in Teenager -> false by default");
 			return false;
 		}
 		return compatible;
@@ -175,7 +186,7 @@ public class Teenager {
 		return compteur;
 	}
 	
-	//Compte le nombre de nourriture qui sont servies par l'hôte pour le guest. Si ce nombre est inférieur a unombre d'éléments que lgues tdemande, alors il l'hôte ne correpsond pas aux critères.
+	//Compte le nombre de nourriture qui sont servies par l'hôte pour le guest. Si ce nombre est inférieur au nombre d'éléments que le guest demande, alors l'hôte ne correspond pas aux critères.
 	public int nbrFoodForGuest(Teenager guest) {
 		int compteur = 0;
 		try {
@@ -228,7 +239,7 @@ public class Teenager {
 	    /*for (Map.Entry<CriterionName, Criterion> entry : requirements.entrySet()) {
 	        sb.append(entry.getValue().toString()).append("\n"); //sb.append(entry.getKey()).append(": ")...
 	    }*/
-	    sb.append(this.getName());
+	    sb.append(this.getName());//+" "+this.getForename()+": birth("+birthDate+"), Gender("+gender+"), Origin("+country+");");
 
 	    return sb.toString();
 	}

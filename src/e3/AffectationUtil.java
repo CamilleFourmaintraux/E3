@@ -1,7 +1,9 @@
 package e3;
 import fr.ulille.but.sae2_02.graphes.*;
-
+import java.util.HashMap;
 import java.time.Period;
+import java.util.ArrayList;
+import java.util.List;
 
 //classe à jour GRAPHE-v1
 
@@ -47,22 +49,48 @@ public class AffectationUtil {
 	// Calcule et renvoie le score de bonne entente entre deux adolescent. Plus le score est petit, mieux les adolescents s'entendent.
 	//Avec 0 une entente parfaite et 100 un entente inexistante.
 	public static double weight (Teenager host, Teenager guest) {
-		double weight = 0.0;
-		if(host.compatibleWithGuest(guest)) {
-			weight+=host.nbrHobbiesCommun(guest)*10;
-			Period period = Period.between(host.getBirthDate(), guest.getBirthDate());
-			if(Math.abs(period.getYears())<2 && Math.abs(period.getMonths())<7) {
-				weight+=15;
-			}
-			String hostPrefGender = host.getCriterion(CriterionName.PAIR_GENDER).getValue();
-			String guestPrefGender = guest.getCriterion(CriterionName.PAIR_GENDER).getValue();
-			if (hostPrefGender.equals(guest.getGender()) || hostPrefGender.equals("") ) {
-				weight+=7.5;
-			}
-			if (guestPrefGender.equals(host.getGender()) || guestPrefGender.equals("") ) {
-				weight+=7.5;	
-			}
+		double weight = 0;
+		//ALLERGIES
+		if (host.getCriterion(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes") && guest.getCriterion(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes")) {
+			weight-=30;
 		}
+		//DIET
+		weight -= 10*(guest.getCriterion(CriterionName.GUEST_FOOD).getValue().split(",").length-host.nbrFoodForGuest(guest));
+		//HOBBIES
+		weight+=host.nbrHobbiesCommun(guest)*10;
+		//AGE
+		Period period = Period.between(host.getBirthDate(), guest.getBirthDate());
+		if(Math.abs(period.getYears())<2 && Math.abs(period.getMonths())<7) {
+			weight+=15;
+		}
+		//HISTORY
+		Arete<Teenager> lastYear = Platform.getTeenRecentSejour(host);
+		if(host.getCriterionValue(CriterionName.HISTORY).equals("same") && lastYear.getExtremite2().equals(guest) && guest.getCriterionValue(CriterionName.HISTORY).equals("same")) {
+			weight+=50;
+		} else if((host.getCriterionValue(CriterionName.HISTORY).equals("other")||guest.getCriterionValue(CriterionName.HISTORY).equals("other")) && lastYear.getExtremite2().equals(guest)) {
+			weight-=50;
+		} else if(host.getCriterionValue(CriterionName.HISTORY).equals("same") && lastYear.getExtremite2().getCriterionValue(CriterionName.HISTORY).equals("")&& lastYear.getExtremite2().equals(guest)) {
+			weight+=10;
+		} else if(host.getCriterionValue(CriterionName.HISTORY).equals("") && lastYear.getExtremite2().getCriterionValue(CriterionName.HISTORY).equals("same")&& lastYear.getExtremite2().equals(guest)) {
+			weight+=10;
+		}
+		/*
+		 * 
+		} else if(host.getCriterionValue(CriterionName.HISTORY).equals("same") && !(lastYear.getExtremite2().equals(guest))) {
+			weight-=10;
+		} else if(host.getCriterionValue(CriterionName.HISTORY).equals("other") && !(lastYear.getExtremite2().equals(guest))) {
+			weight+=10;
+		 */
+		//GENDER
+		String hostPrefGender = host.getCriterion(CriterionName.PAIR_GENDER).getValue();
+		String guestPrefGender = guest.getCriterion(CriterionName.PAIR_GENDER).getValue();
+		if (hostPrefGender.equals(guest.getGender()) || hostPrefGender.equals("") ) {
+			weight+=7.5;
+		}
+		if (guestPrefGender.equals(host.getGender()) || guestPrefGender.equals("") ) {
+			weight+=7.5;	
+		}
+		//RESULT
 		return 100-weight;
 	}
 	
@@ -80,7 +108,7 @@ public class AffectationUtil {
 		graphe.ajouterSommet(guest);
 		graphe.ajouterArete(host,guest, 13);*/
 	 
-	/*public static void main(String[] args) {
+	public static void main(String[] args) {
 		
 		HashMap<CriterionName, Criterion> requirements1 = new HashMap<>();
 		HashMap<CriterionName, Criterion> requirements2 = new HashMap<>();
@@ -117,7 +145,7 @@ public class AffectationUtil {
 		Teenager Y = new Teenager("Yak","Y","ITALY","2004-07-15","male",requirements5);
 		Teenager Z = new Teenager("Zander","Z","ITALY","2004-07-15","male",requirements6);
         
-		GrapheNonOrienteValue<Teenager> graphe = initGraphV1(A,B,C,X,Y,Z);
+		GrapheNonOrienteValue<Teenager> graphe = initExampleGraphV1(A,B,C,X,Y,Z);
 		
 		ArrayList<Teenager> partie1 = new ArrayList<Teenager>();
 		partie1.add(A);
@@ -132,8 +160,14 @@ public class AffectationUtil {
 		System.out.println("\nAffichage du graphe :");
 		System.out.println(graphe);
 		System.out.println("\nRésulat du calcul :");
-		System.out.println(resultat);
+		System.out.println(resultat); //resultat est une List
 		System.out.println("\nCoût :"+calcul.getCout());
-	}*/
+		Platform.resultToCSV(resultat,"testMonCSV");
+		//Autre idée de Test : List du résultat en String puis tester avec le String attendu
+	}
 	
 }
+
+
+//List<Arete<Teenager>> resultat = calcul.calculerAffectation(); //COmment afficher le résultat.
+//System.out.println(resultat);

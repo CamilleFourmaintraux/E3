@@ -1,15 +1,30 @@
 package e3;
 
 //import java.time.Period;
-//import de HashMap
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.io.ObjectOutputStream;
+import java.io.FileOutputStream;
+
+import java.io.IOException;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.File;
 
 //Classe de test de TeenagerTest
 public class EssaiMain {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		HashMap<CriterionName, Criterion> requirements = new HashMap<>();
+		//System.out.println("Working Directory = " + System.getProperty("user.dir"));
+		//Platform.CSVtoTEENAGERS(System.getProperty("user.dir")+"/csv/adosAleatoires.csv");
+		Teenager test =  new Teenager("Dalthu","Tanjin","ITALY","2009-06-22","female",new HashMap<>());
+		System.out.println(test);
+		
+		System.out.println(test);
+		
+		/*HashMap<CriterionName, Criterion> requirements = new HashMap<>();
 		HashMap<CriterionName, Criterion> requirements2 = new HashMap<>();
         requirements.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("maybe", "GUEST_ANIMAL_ALLERGY"));
         requirements.put(CriterionName.PAIR_GENDER, new Criterion("none", "PAIR_GENDER"));
@@ -22,7 +37,8 @@ public class EssaiMain {
 
 		Teenager t1 = new Teenager("Dalthu","Tanjin","ITALY","2009-06-22","female",new HashMap<>());
 		Teenager t2 = new Teenager("Dalthu","Tanjin","ITALY","2010-01-15","female",requirements2);
-		t1.compatibleWithGuest(t2);
+		t1.compatibleWithGuest(t2);/*
+		
 		/*System.out.println(t1.toString());
 		t1.purgeInvalideRequirement();
 		System.out.println(t1.toString());
