@@ -5,12 +5,11 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Iterator;
-import java.io.Serializable;
 
 //classe à jour P00v2
 
 //Classe codant un teenager
-public class Teenager implements Serializable{
+public class Teenager{
 	private String forename;
 	private String name;
 	private String country;
