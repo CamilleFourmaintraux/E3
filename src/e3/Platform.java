@@ -11,10 +11,10 @@ import java.io.FileOutputStream;
 import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.BufferedReader;
-import java.io.File;
 import fr.ulille.but.sae2_02.graphes.*;
 import java.io.FileWriter;
 
+//A FAIRE
 //Il faudrait que dans platform il n'y ait acun attribut, et que tout soit stocké dans la sérialisation, sinon elle est inutile.
 //Il faudrait ensuite que AffectationUtil (méthod weight) utilise cette sérialisation
 
@@ -88,6 +88,7 @@ public class Platform {
 		return sb.toString();
 	}
 	
+	//Sous méthode de CSVtoTeenagers qui prend une ligne du csv découpé en un tableau de String et l'utilise pour créer un teenager.
 	public static Teenager createTeen(String[] cutter) {
 		HashMap<CriterionName, Criterion> conditions = new HashMap<CriterionName, Criterion>();
 		conditions.put(CriterionName.HOBBIES, new Criterion(cutter[4],"HOBBIES"));
@@ -100,6 +101,7 @@ public class Platform {
 		return new Teenager(cutter[0], cutter[1], cutter[2], cutter[3], cutter[9], conditions);
 	}
 	
+	//Convertit le CSV en une ArrayList de Teenagers)
 	public static void CSVtoTEENAGERS(String pathFile) {
 		ArrayList<Teenager> listTeens = new ArrayList<Teenager>();
 		String[] cutter = new String[12];
@@ -125,7 +127,7 @@ public class Platform {
 		}
 	}
 	
-	//Ecrire une fonction TeenagerToCSV qui prend un String d'une List de Teenager, ou une array list (à voir) et la convertit en csv
+	//Convertit les résultat en CSV (version lourde)
 	public static void resultToCSV(List<Arete<Teenager>> appariements, String fileName) {
 		try (FileWriter writer = new FileWriter(System.getProperty("user.dir")+"/csv/"+fileName+".csv")) {
             // Écriture de l'en-tête du CSV si nécessaire
@@ -146,6 +148,7 @@ public class Platform {
         }
 	}
 	
+	//Convertit les résultat en CSV (version simplifié)
 	public static void resultToCSV_ligth(List<Arete<Teenager>> appariements, String fileName) {
 		try (FileWriter writer = new FileWriter(System.getProperty("user.dir")+"/csv/"+fileName+".csv")) {
             // Écriture de l'en-tête du CSV si nécessaire
@@ -167,7 +170,7 @@ public class Platform {
         }
 	}
 	
-	
+	//Convertit l'historique en fichier binaire sérialisé.
 	public static void serialization(String fileName) {
 		try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(System.getProperty("user.dir")+"/bin/"+fileName))) {
             oos.writeObject(Platform.history);
@@ -181,9 +184,10 @@ public class Platform {
         }
 	}
 	
+	//Prend un fichier binaire sérialisé et en renvoie une arrayList<Sejours>.
 	public static void deSerialization(String fileName) {
 		try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(System.getProperty("user.dir")+"/bin/"+fileName))) {
-			ArrayList<Sejours> temp = (ArrayList<Sejours>) ois.readObject();
+			ArrayList<Sejours> temp = (ArrayList<Sejours>) ois.readObject(); //A voir
             System.out.println("L'historique a été chargé avec succès.");
         } catch (IOException ioe) {
             System.out.println("IOException : L'historique n'a pas pu être chargé.");
