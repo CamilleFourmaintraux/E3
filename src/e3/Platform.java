@@ -21,7 +21,7 @@ import java.io.FileWriter;
 
 //Classe qui servira à faire la jonction entre le csv et le code ou à implémenter une interface humain-machien.
 public class Platform {
-	public static ArrayList<Sejours> history;
+	public static ArrayList<Sejours> history=deSerialization("historique");
 	
 	public Platform(ArrayList<Sejours> history) {
 		Platform.history=history;
@@ -185,19 +185,27 @@ public class Platform {
 	}
 	
 	//Prend un fichier binaire sérialisé et en renvoie une arrayList<Sejours>.
-	public static void deSerialization(String fileName) {
+	public static ArrayList<Sejours> deSerialization(String fileName) {
 		try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(System.getProperty("user.dir")+"/bin/"+fileName))) {
 			ArrayList<Sejours> temp = (ArrayList<Sejours>) ois.readObject(); //A voir
             System.out.println("L'historique a été chargé avec succès.");
-        } catch (IOException ioe) {
+            return temp;
+		}catch (FileNotFoundException fnfe) {
+			 System.out.println("FileNotFoundException : L'historique n'a pas pu être chargé.");
+	         fnfe.printStackTrace();
+	         return new ArrayList<Sejours>();
+        } catch (IOException ioe)   {
             System.out.println("IOException : L'historique n'a pas pu être chargé.");
             ioe.printStackTrace();
+            return new ArrayList<Sejours>();
         } catch (ClassNotFoundException clfe) {
             System.out.println("ClassNotFoundException : L'historique n'a pas pu être chargé.");
         	clfe.printStackTrace();
+        	return new ArrayList<Sejours>();
         } catch (Exception e) {
         	System.out.println("Exception : L'historique n'a pas pu être chargé.");
             e.printStackTrace();
+            return new ArrayList<Sejours>();
         }
 	}
 	

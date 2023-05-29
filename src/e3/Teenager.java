@@ -63,6 +63,7 @@ public class Teenager{
     	try {
     		return this.getCriterion(name).getValue();
     	}catch(NullPointerException npe) {
+    		System.out.println("ExceptionPointerNull in StringGetCriterionValue");
     		return "";
     	}
     }
